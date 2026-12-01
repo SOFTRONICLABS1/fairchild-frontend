@@ -2,13 +2,11 @@ import { http, unwrapEnvelope } from "@/lib/api/client";
 import { AiParseError, parseAiJson, rawTextFromGenerateData } from "@/lib/ai/parse";
 
 /**
- * Model candidates for the generate endpoint.
- *
- * IMPORTANT: `responseJson` uses backend assistant-prefill, which 400s on current-gen models
- * (Opus 4.6+/Sonnet 4.6+/Fable 5). Keep this list to prefill-capable models. The robust
- * parser is the safety net regardless.
+ * Model for the generate endpoint: the latest Haiku (claude-sonnet-4-5 was retired on 2026-11-30). Extra models can be
+ * listed here and are tried in order when one returns 404. The backend handles models that reject an assistant prefill,
+ * and the robust parser below is the safety net for the reply format.
  */
-export const AI_MODELS = ["claude-sonnet-4-5"];
+export const AI_MODELS = ["claude-haiku-5-5"];
 
 export type GenerateJsonOptions = {
   prompt: string;
