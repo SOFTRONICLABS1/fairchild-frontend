@@ -168,7 +168,7 @@ const PIPELINE_STEPS = [
   "Create WordPress post",
   "Schedule to Metricool"
 ];
-const METRICOOL_TEXT_LIMIT = 500;
+const METRICOOL_TEXT_LIMIT = 280;
 const RENDER_RETRY_DELAYS_MS = [2000, 5000, 12000];
 // Automatic internal per-product retry (resumes from the failed step instead of
 // re-running the whole product) so a transient failure never surfaces to the user
